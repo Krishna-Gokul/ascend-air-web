@@ -1,13 +1,18 @@
 package com.air.flight_service.service;
 
 
+import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Service;
+import org.springframework.util.CollectionUtils;
+import org.springframework.util.StringUtils;
 
 import com.air.flight_service.DTO.FlightDTO;
+import com.air.flight_service.beans.FlightResponse;
 import com.air.flight_service.entity.Flight;
 import com.air.flight_service.repo.FlightRepository;
 
@@ -15,7 +20,6 @@ import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 
 @Service
-@Transactional
 @RequiredArgsConstructor
 public class FlightServiceImpl implements FlightService {
 
@@ -76,6 +80,36 @@ public class FlightServiceImpl implements FlightService {
 		}
 		Flight flight = opt.get();
 		return Flight.generateDTO(flight);
+	}
+
+
+	@Override
+	public FlightResponse<List<FlightDTO>> getAvailableFlights(String origin, String destination, LocalDate date) {
+		FlightResponse response = FlightResponse.<List<FlightDTO>>builder().status("FAILURE").statusCode("500").build();
+
+		if (!StringUtils.hasLength(destination) || !StringUtils.hasLength(origin)) {
+			response.setMessage("Origin and Destination should not be Empty");
+			return response;
+		}
+		if (LocalDate.now().isAfter(date)) {
+			response.setMessage("Selected date should not be a past date");
+			return response;
+		}
+
+		try {
+			List<Flight> flights = flightRepo.findByFlightOriginAndFlightDestinationAndFlightDate(origin, destination,
+					date);
+			if (CollectionUtils.isEmpty(flights)) {
+				response.setMessage("No Flights available for given parameters!");
+				return response;
+			}
+			List<FlightDTO> flightList = flights.stream().map(Flight::generateDTO).collect(Collectors.toList());
+			return response.<List<FlightDTO>>builder().statusCode("200").status("SUCCESS")
+					.message("Flights found for the given parameters!!").data(flightList).build();
+		} catch (Exception ex) {
+			response.setMessage(ex.getMessage());
+			return response;
+		}
 	}
 	
 }

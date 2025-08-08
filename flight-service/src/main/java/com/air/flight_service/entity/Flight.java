@@ -1,5 +1,6 @@
 package com.air.flight_service.entity;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 import com.air.flight_service.DTO.FlightDTO;
@@ -25,34 +26,37 @@ public class Flight {
 	
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	@Column(name = "FlightId")
+	@Column(name = "flight_id")
 	private Integer flightId;
 
-	@Column(name = "FlightNumber", unique = true)
+	@Column(name = "flight_number", unique = true)
 	private Integer flightNo;
 	
-	@Column(name = "FlightName")
+	@Column(name = "flight_name")
 	private String flightName;
 	
-	@Column(name = "FlightMake")
+	@Column(name = "flight_make")
 	private String flightMake;
 	
-	@Column(name = "Capacity")
+	@Column(name = "capacity")
 	private Integer flightCapacity;
 	
-	@Column(name = "AvailableSeats")
+	@Column(name = "available_seats")
 	private Integer availableSeats;
 	
-	@Column(name = "Origin")
+	@Column(name = "origin")
 	private String flightOrigin;
 	
-	@Column(name = "Destination")
+	@Column(name = "destination")
 	private String flightDestination;
 	
-	@Column(name = "DepatureTime")
+	@Column(name = "flight_date")
+	private LocalDate flightDate;
+	
+	@Column(name = "depature_time")
 	private LocalDateTime depatureTime;
 	
-	@Column(name = "ArrivalTime")
+	@Column(name = "arrival_time")
 	private LocalDateTime arrivalTime;
 	
 	/** converts Flight entity to DTO */
@@ -66,6 +70,7 @@ public class Flight {
 				.flightDestination(fl.getFlightDestination())
 				.depatureTime(fl.getDepatureTime())
 				.arrivalTime(fl.getArrivalTime())
+				.flightDate(fl.getFlightDate())
 				.availableSeats(fl.getAvailableSeats())
 				.build();
 	}

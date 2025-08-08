@@ -1,5 +1,6 @@
 package com.air.flight_service.DTO;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 import lombok.AllArgsConstructor;
@@ -26,6 +27,8 @@ public class FlightDTO {
 	private String flightOrigin;
 	
 	private String flightDestination;
+	
+	private LocalDate flightDate;
 	
 	private LocalDateTime depatureTime;
 	
